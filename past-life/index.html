@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>前世之境 · 源镜</title>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8378956189153728"
+         crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="bg-texture"></div>
+
+        <!-- 第一屏：上传 -->
+        <section class="screen active" id="screen-upload">
+            <header class="header">
+                <a href="../index.html" class="back-btn">← 返回</a>
+                <h2 class="page-title">前世之境</h2>
+            </header>
+
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="image-input" accept="image/*" hidden>
+                <div class="upload-placeholder" id="upload-placeholder">
+                    <span class="upload-icon">✦</span>
+                    <p>上传或拍摄一张照片</p>
+                    <span class="upload-hint">时空档案馆将为你回溯前世</span>
+                </div>
+                <img id="preview-image" class="preview-image" style="display: none;">
+            </div>
+
+            <div class="action-area">
+                <button id="btn-analyze" class="main-btn" disabled>开启时空回溯</button>
+                <p class="quota-tip" id="quota-tip">检查可用次数中...</p>
+            </div>
+        </section>
+
+        <!-- 第二屏：加载 -->
+        <section class="screen" id="screen-loading">
+            <div class="loading-container">
+                <div class="ritual-animation">
+                    <div class="ritual-circle"></div>
+                    <div class="ritual-symbol">☰</div>
+                </div>
+                <h3 class="loading-title">时空回溯中</h3>
+                <p class="loading-text" id="loading-text">正在定位灵魂印记...</p>
+            </div>
+        </section>
+
+        <!-- 第三屏：结果 -->
+        <section class="screen" id="screen-result">
+            <div class="result-container">
+                <div class="archive-card">
+                    <div class="archive-header">
+                        <span class="archive-label">前世灵魂档案</span>
+                    </div>
+
+                    <div class="identity-section">
+                        <h2 class="identity-title" id="r-title">唐朝乐伶·云袖</h2>
+                        <div class="rarity-bar">
+                            <span class="rarity-stars" id="r-stars">★★★★☆</span>
+                            <span class="rarity-percent" id="r-percent">全球仅 2.7% 的灵魂</span>
+                        </div>
+                        <p class="identity-era" id="r-era">盛唐·公元742年</p>
+                    </div>
+
+                    <div class="divider">━━━ 灵魂印记 ━━━</div>
+
+                    <div class="story-section">
+                        <p class="story-text" id="r-story"></p>
+                    </div>
+
+                    <div class="divider">━━━ 性格烙印 ━━━</div>
+
+                    <div class="keywords-section" id="r-keywords"></div>
+
+                    <div class="divider">━━━ 今生映射 ━━━</div>
+
+                    <div class="echo-section">
+                        <p class="echo-text" id="r-echo"></p>
+                    </div>
+
+                    <div class="divider">━━━ 未解之谜 ━━━</div>
+
+                    <div class="mystery-section">
+                        <p class="mystery-text" id="r-mystery"></p>
+                        <button class="unlock-btn" id="btn-unlock">观看广告解锁完整档案</button>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="btn-share" class="main-btn">生成灵魂档案卡</button>
+                    <button id="btn-restart" class="outline-btn">再测一次</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="../shared/share.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

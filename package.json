@@ -1,0 +1,21 @@
+{
+  "name": "soul-mirror",
+  "version": "1.0.0",
+  "description": "源镜 SoulMirror - AI趣味灵魂实验室",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js",
+    "dev": "node api/index.js"
+  },
+  "keywords": ["AI", "entertainment", "soul", "identity"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/genai": "latest",
+    "@vercel/oidc": "latest",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.1.0"
+  }
+}

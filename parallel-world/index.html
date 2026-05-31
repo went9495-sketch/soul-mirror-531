@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>平行之境 · 源镜</title>
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8378956189153728"
+         crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="bg-grid"></div>
+
+        <!-- 第一屏：上传 -->
+        <section class="screen active" id="screen-upload">
+            <header class="header">
+                <a href="../index.html" class="back-btn">← 返回</a>
+                <h2 class="page-title">平行之境</h2>
+            </header>
+
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="image-input" accept="image/*" hidden>
+                <div class="upload-placeholder" id="upload-placeholder">
+                    <span class="upload-icon">◈</span>
+                    <p>上传或拍摄一张照片</p>
+                    <span class="upload-hint">跨维度系统将为你定位平行宇宙</span>
+                </div>
+                <img id="preview-image" class="preview-image" style="display: none;">
+            </div>
+
+            <div class="action-area">
+                <button id="btn-analyze" class="main-btn" disabled>启动维度跃迁</button>
+                <p class="quota-tip" id="quota-tip">检查可用次数中...</p>
+            </div>
+        </section>
+
+        <!-- 第二屏：加载 -->
+        <section class="screen" id="screen-loading">
+            <div class="loading-container">
+                <div class="warp-animation">
+                    <div class="warp-grid"></div>
+                    <div class="warp-symbol">◈</div>
+                </div>
+                <h3 class="loading-title">维度跃迁中</h3>
+                <p class="loading-text" id="loading-text">正在扫描多元宇宙...</p>
+            </div>
+        </section>
+
+        <!-- 第三屏：结果 -->
+        <section class="screen" id="screen-result">
+            <div class="result-container">
+                <div class="archive-card">
+                    <div class="archive-header">
+                        <span class="archive-label">平行宇宙身份档案</span>
+                    </div>
+
+                    <div class="identity-section">
+                        <p class="universe-code" id="r-universe">Universe-7429-β</p>
+                        <h2 class="identity-title" id="r-title">数据游侠</h2>
+                        <div class="rarity-bar">
+                            <span class="rarity-stars" id="r-stars">★★★★★</span>
+                            <span class="rarity-percent" id="r-percent">0.8% 稀有身份</span>
+                        </div>
+                    </div>
+
+                    <div class="divider">━━━ 宇宙设定 ━━━</div>
+
+                    <div class="story-section">
+                        <p class="story-text" id="r-story"></p>
+                    </div>
+
+                    <div class="divider">━━━ 核心特质 ━━━</div>
+
+                    <div class="keywords-section" id="r-keywords"></div>
+
+                    <div class="divider">━━━ 命运交汇点 ━━━</div>
+
+                    <div class="echo-section">
+                        <p class="echo-text" id="r-echo"></p>
+                    </div>
+
+                    <div class="divider">━━━ 未解之谜 ━━━</div>
+
+                    <div class="mystery-section">
+                        <p class="mystery-text" id="r-mystery"></p>
+                        <button class="unlock-btn" id="btn-unlock">观看广告解锁完整档案</button>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="btn-share" class="main-btn">生成身份档案卡</button>
+                    <button id="btn-restart" class="outline-btn">再测一次</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="../shared/share.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

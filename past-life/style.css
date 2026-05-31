@@ -1,0 +1,364 @@
+:root {
+    --bg-dark: #0A0A0A;
+    --bg-card: #1A1A1A;
+    --gold: #C9A86A;
+    --gold-dim: #8B7355;
+    --red: #8B0000;
+    --text-primary: #E8E8E8;
+    --text-secondary: #999999;
+    --text-dim: #666666;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 24px 20px;
+    position: relative;
+}
+
+.bg-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(201, 168, 106, 0.03) 2px, rgba(201, 168, 106, 0.03) 4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 屏幕切换 */
+.screen {
+    display: none;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 头部 */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    left: 0;
+    font-size: 14px;
+    color: var(--gold);
+    padding: 8px;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+/* 上传区域 */
+.upload-area {
+    background: var(--bg-card);
+    border: 2px dashed rgba(201, 168, 106, 0.3);
+    border-radius: 20px;
+    padding: 60px 20px;
+    text-align: center;
+    margin-bottom: 32px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.upload-area:hover {
+    border-color: var(--gold);
+    background: rgba(201, 168, 106, 0.05);
+}
+
+.upload-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.upload-icon {
+    font-size: 48px;
+    color: var(--gold);
+}
+
+.upload-placeholder p {
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.upload-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 12px;
+}
+
+/* 操作区域 */
+.action-area {
+    text-align: center;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--bg-dark);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.main-btn:disabled {
+    background: rgba(201, 168, 106, 0.3);
+    cursor: not-allowed;
+}
+
+.main-btn:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+.quota-tip {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* 加载屏幕 */
+.loading-container {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.ritual-animation {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 32px;
+}
+
+.ritual-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    animation: rotate 3s linear infinite;
+}
+
+.ritual-symbol {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    color: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.loading-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--gold);
+}
+
+.loading-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* 结果屏幕 */
+.result-container {
+    padding-bottom: 40px;
+}
+
+.archive-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(201, 168, 106, 0.3);
+    border-radius: 20px;
+    padding: 32px 24px;
+    margin-bottom: 24px;
+}
+
+.archive-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.archive-label {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    border: 1px solid var(--gold);
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+.identity-section {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.identity-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.rarity-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.rarity-stars {
+    font-size: 16px;
+    color: var(--gold);
+}
+
+.rarity-percent {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.identity-era {
+    font-size: 13px;
+    color: var(--text-dim);
+}
+
+.divider {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gold-dim);
+    margin: 24px 0 16px;
+    letter-spacing: 2px;
+}
+
+.story-section, .echo-section {
+    margin-bottom: 24px;
+}
+
+.story-text, .echo-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.keywords-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.keyword-item {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding-left: 16px;
+}
+
+.keyword-item::before {
+    content: "• ";
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.mystery-section {
+    text-align: center;
+}
+
+.mystery-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.unlock-btn {
+    background: rgba(139, 0, 0, 0.2);
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.unlock-btn:hover {
+    background: rgba(139, 0, 0, 0.3);
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.outline-btn {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.outline-btn:active {
+    transform: scale(0.98);
+}
